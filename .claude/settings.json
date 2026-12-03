@@ -16,6 +16,8 @@
       "Bash(openspec --version)",
       "Bash(gh pr *)",
       "Bash(gh issue *)",
+      "Bash(gh run list*)",
+      "Bash(gh run view*)",
       "Bash(node scripts/check-contracts.mjs)",
       "Bash(openspec instructions*)",
       "Bash(openspec update --dry-run*)"
