@@ -6,7 +6,8 @@ This is an **OpenSpec store** — a standalone planning repository, not a code r
 It holds platform-wide API conventions consumed by multiple independent microservices
 (currently `sdd-demo`, `sdd-demo-products`, and future services).
 
-There is no application code here. There is nothing to build or run.
+There is no application code here. There is nothing to build or run, apart from the
+consistency checks below.
 
 ## Layout
 
@@ -14,6 +15,7 @@ There is no application code here. There is nothing to build or run.
 - `openspec/changes/` — active proposals; `openspec/changes/archive/` holds finished ones
 - `schemas/` — reusable JSON Schema files that implement the specs
 - `docs/api-guidelines.md` — human-readable summary of the specs
+- `scripts/check-contracts.mjs` — checks that schemas and docs stay consistent with the specs
 
 ## What does NOT apply here
 
@@ -32,7 +34,13 @@ schema artifacts under `schemas/`, not application code.
 
 ## Checking your work
 
-- Run `openspec validate --specs` after changing anything under `openspec/specs/`.
+CI (`.github/workflows/validate.yml`) runs these on every push to `main` and every PR;
+run them locally before committing:
+
+- `openspec validate --specs --strict` — the specs are well-formed.
+- `node scripts/check-contracts.mjs` (needs `npm install --no-save ajv@8` once) — every
+  schema compiles, `docs/api-guidelines.md` references every spec and schema, and each
+  JSON example in the docs validates against the schema its section points to.
 - `openspec validate --all` currently reports one expected failure:
   `define-api-contract-enforcement` is a deliberate backlog stub with no spec deltas yet.
   Do not "fix" it by adding placeholder specs or `skip_specs: true` — it gets real

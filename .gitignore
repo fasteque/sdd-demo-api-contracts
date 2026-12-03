@@ -16,3 +16,6 @@ Thumbs.db
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Tools installed for scripts/check-contracts.mjs
+node_modules/
