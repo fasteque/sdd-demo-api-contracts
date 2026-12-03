@@ -7,12 +7,6 @@
       "Bash(git add *)",
       "Bash(git check-ignore *)",
       "Bash(git symbolic-ref *)",
-      "Bash(./gradlew test *)",
-      "Bash(./gradlew build *)",
-      "Bash(./gradlew compileKotlin*)",
-      "Bash(./gradlew openApiGenerate*)",
-      "Bash(docker ps*)",
-      "Bash(docker info*)",
       "Bash(openspec context*)",
       "Bash(openspec doctor*)",
       "Bash(openspec status*)",
@@ -44,6 +38,6 @@
     ]
   },
   "enabledPlugins": {
-    "compound-engineering@compound-engineering-plugin": true
+    "compound-engineering@compound-engineering-plugin": false
   }
 }

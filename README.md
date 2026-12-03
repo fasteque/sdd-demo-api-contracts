@@ -49,7 +49,7 @@ where to look. See [`sdd-demo`](https://github.com/fasteque/sdd-demo)'s
 - No service-specific detail (a rule that only makes sense for one service
   belongs in that service's own `openspec/specs/`, not here)
 - No Compound Engineering plugin — there's no code to plan, implement, or
-  review; see this repo's `CLAUDE.md` for the explicit scope boundary
+  review; see this repo's `AGENTS.md` for the explicit scope boundary
 
 ## Consuming services
 
