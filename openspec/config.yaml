@@ -36,4 +36,5 @@ rules:
       and tasks that require real-world coordination (team review,
       announcements, ownership decisions) — do not silently mark coordination
       tasks as done
-skillsScope: project
+githubCopilot:
+  cloudAgent: false

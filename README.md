@@ -59,6 +59,16 @@ where to look. See [`sdd-demo`](https://github.com/fasteque/sdd-demo)'s
   one, to confirm the pattern holds for a second, independent consumer, not
   just the one it was originally built around
 
+## Setup
+
+Only needed to propose or change conventions — reading them needs nothing.
+The OpenSpec skills are installed per machine rather than committed here:
+
+```sh
+npm install -g @fission-ai/openspec   # 2.1 or newer
+openspec update                        # answer Yes to set up your agent tools
+```
+
 ## Workflow
 
 Standard OpenSpec only, no Compound Engineering: `/openspec-propose` → human review

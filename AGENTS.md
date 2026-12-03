@@ -24,6 +24,13 @@ consistency checks below.
 - No OpenAPI generation workflow — this repo does not implement any service's API,
   it only defines conventions those services should follow
 
+## Setup
+
+The OpenSpec skills are installed per machine, not committed to this repo. Install the
+OpenSpec CLI (2.1 or newer), then run `openspec update` and answer Yes to set up your
+tools — or, non-interactively, `openspec init --scope global --tools <ids>`.
+Don't add copies of the built-in skills back into the repo.
+
 ## Workflow
 
 Standard OpenSpec only:
