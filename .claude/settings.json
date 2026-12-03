@@ -15,7 +15,10 @@
       "Bash(openspec validate*)",
       "Bash(openspec --version)",
       "Bash(gh pr *)",
-      "Bash(gh issue *)"
+      "Bash(gh issue *)",
+      "Bash(node scripts/check-contracts.mjs)",
+      "Bash(openspec instructions*)",
+      "Bash(openspec update --dry-run*)"
     ],
     "deny": [
       "Bash(git rm *)",
@@ -38,6 +41,21 @@
     ]
   },
   "enabledPlugins": {
-    "compound-engineering@compound-engineering-plugin": false
+    "compound-engineering@compound-engineering-plugin": false,
+    "postman@claude-plugins-official": false
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/post-edit-check.mjs\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
   }
 }

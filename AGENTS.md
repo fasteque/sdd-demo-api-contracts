@@ -48,6 +48,9 @@ run them locally before committing:
 - `node scripts/check-contracts.mjs` (needs `npm install --no-save ajv@8` once) — every
   schema compiles, `docs/api-guidelines.md` references every spec and schema, and each
   JSON example in the docs validates against the schema its section points to.
+- In Claude Code, a hook (`scripts/post-edit-check.mjs`) runs both checks automatically
+  after any edit under `openspec/specs/`, `schemas/` or `docs/` and reports failures back.
+  It skips the schema/docs check until `ajv` is installed.
 - `openspec validate --all` currently reports one expected failure:
   `define-api-contract-enforcement` is a deliberate backlog stub with no spec deltas yet.
   Do not "fix" it by adding placeholder specs or `skip_specs: true` — it gets real
