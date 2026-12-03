@@ -45,7 +45,8 @@ where to look. See [`sdd-demo`](https://github.com/fasteque/sdd-demo)'s
 
 ## What does NOT belong in this repo
 
-- No application code, no build tooling — this repo has nothing to compile or run
+- No application code, no build tooling — nothing to compile or run beyond
+  the CI consistency checks
 - No service-specific detail (a rule that only makes sense for one service
   belongs in that service's own `openspec/specs/`, not here)
 - No Compound Engineering plugin — there's no code to plan, implement, or
@@ -83,8 +84,9 @@ placeholder.
 
 - OpenSpec's Stores feature is explicitly beta; commands and behavior may
   change between releases
-- Nothing here is mechanically enforced yet (no CI linting, no schema
-  validation against consuming services) — enforcement is a deliberately
+- CI checks this repo's own consistency (specs validate, schemas compile,
+  docs examples match the schemas), but consuming services are not yet
+  checked against the conventions — that enforcement is a deliberately
   deferred follow-up, tracked as `define-api-contract-enforcement`
 - This is a personal evaluation exercise, not an officially adopted standard
 
