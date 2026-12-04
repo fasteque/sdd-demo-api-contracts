@@ -1,0 +1,16 @@
+# Dependabot version updates. Monthly, with minor and patch updates grouped into
+# one PR; each major update gets its own PR. The Validate workflow runs on every PR.
+#
+# Not covered: the OpenSpec CLI and ajv pins in .github/workflows/validate.yml
+# (inline npm installs, invisible to Dependabot) — bump them by hand, keeping
+# the ajv version in scripts/check-contracts.mjs and AGENTS.md in step.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      actions-minor-patch:
+        update-types: ["minor", "patch"]
