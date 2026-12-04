@@ -19,7 +19,7 @@ jobs:
           node-version: 24
 
       - name: Install tools
-        run: npm install --global @fission-ai/openspec@2.3.0 && npm install --no-save --no-package-lock ajv@8
+        run: npm install --global @fission-ai/openspec@2.3.0 && npm install --no-save --no-package-lock ajv@8.20.0
 
       - name: Validate specs
         run: openspec validate --specs --strict --no-interactive

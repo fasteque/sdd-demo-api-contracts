@@ -1,6 +1,6 @@
 // Consistency checks between specs, schemas and docs.
-// Needs ajv: npm install --no-save ajv@8   then: node scripts/check-contracts.mjs
-import { readFileSync, readdirSync } from "node:fs";
+// Needs ajv: npm install --no-save ajv@8.20.0   then: node scripts/check-contracts.mjs
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import Ajv from "ajv";
 
 const failures = [];
@@ -56,8 +56,43 @@ for (const section of docs.split(/^## /m).slice(1)) {
   });
 }
 
+// 4. Each schema has invalid examples under schemas/examples/invalid/<name>/, and each one
+//    breaks exactly one rule, so a schema that gets looser is caught.
+const invalidDir = "schemas/examples/invalid";
+const invalidDirs = existsSync(invalidDir) ? readdirSync(invalidDir) : [];
+for (const dir of invalidDirs) {
+  if (!schemaFiles.includes(`${dir}.schema.json`)) fail(`${invalidDir}/${dir}: no matching schemas/${dir}.schema.json`);
+}
+let invalidCount = 0;
+for (const file of schemaFiles) {
+  const name = file.replace(/\.schema\.json$/, "");
+  const cases = invalidDirs.includes(name)
+    ? readdirSync(`${invalidDir}/${name}`).filter((f) => f.endsWith(".json"))
+    : [];
+  if (cases.length === 0) {
+    fail(`schemas/${file}: no invalid examples in ${invalidDir}/${name}/`);
+    continue;
+  }
+  const validate = validators[file];
+  if (!validate) continue; // broken schema already reported
+  for (const c of cases) {
+    const p = `${invalidDir}/${name}/${c}`;
+    let data;
+    try {
+      data = JSON.parse(readFileSync(p, "utf8"));
+    } catch (e) {
+      fail(`${p}: invalid JSON (${e.message})`);
+      continue;
+    }
+    invalidCount++;
+    if (validate(data)) fail(`${p}: expected to be rejected by schemas/${file}, but it passes`);
+    else if (validate.errors.length !== 1)
+      fail(`${p}: should break exactly one rule, breaks ${validate.errors.length}: ${ajv.errorsText(validate.errors)}`);
+  }
+}
+
 if (failures.length) {
   console.error(failures.map((f) => `✗ ${f}`).join("\n"));
   process.exit(1);
 }
-console.log(`✓ ${schemaFiles.length} schemas, ${specs.length} specs, docs examples consistent`);
+console.log(`✓ ${schemaFiles.length} schemas, ${specs.length} specs, docs examples consistent, ${invalidCount} invalid examples rejected`);

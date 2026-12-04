@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The request contains invalid fields.",
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "details": [
+      { "code": "REQUIRED", "message": "This field is required." }
+    ]
+  }
+}

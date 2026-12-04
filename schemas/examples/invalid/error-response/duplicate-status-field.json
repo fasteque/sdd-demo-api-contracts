@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "RESOURCE_NOT_FOUND",
+    "message": "The requested resource does not exist.",
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "status": 404
+  }
+}

@@ -45,9 +45,11 @@ CI (`.github/workflows/validate.yml`) runs these on every push to `main` and eve
 run them locally before committing:
 
 - `openspec validate --specs --strict` — the specs are well-formed.
-- `node scripts/check-contracts.mjs` (needs `npm install --no-save ajv@8` once) — every
+- `node scripts/check-contracts.mjs` (needs `npm install --no-save ajv@8.20.0` once) — every
   schema compiles, `docs/api-guidelines.md` references every spec and schema, and each
-  JSON example in the docs validates against the schema its section points to.
+  JSON example in the docs validates against the schema its section points to. Each
+  schema also needs invalid examples in `schemas/examples/invalid/<schema-name>/`: each must
+  break exactly one rule, so the check catches a schema that has been loosened.
 - In Claude Code, a hook (`scripts/post-edit-check.mjs`) runs both checks automatically
   after any edit under `openspec/specs/`, `schemas/` or `docs/` and reports failures back.
   It skips the schema/docs check until `ajv` is installed.
